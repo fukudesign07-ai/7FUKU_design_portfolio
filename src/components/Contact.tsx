@@ -68,8 +68,8 @@ export default function Contact() {
         >
           <div className="flex flex-col items-start lg:items-end gap-1">
             <span className="text-[9px] uppercase tracking-[0.3em] font-medium text-charcoal/40 mb-3 md:mb-4">Email</span>
-            <a href="mailto:fukudesign.07@gmail.com" className="text-[11px] md:text-sm border-b border-charcoal/20 pb-1 hover:border-charcoal transition-colors tracking-widest text-charcoal/80 hover:text-charcoal flex items-center gap-1 xl:whitespace-nowrap break-all sm:break-normal">
-              fukudesign.07@gmail.com <ArrowUpRight className="w-3 h-3 opacity-50" />
+            <a href="mailto:airi@7fuku-design.com" className="text-[11px] md:text-sm border-b border-charcoal/20 pb-1 hover:border-charcoal transition-colors tracking-widest text-charcoal/80 hover:text-charcoal flex items-center gap-1 xl:whitespace-nowrap break-all sm:break-normal">
+              airi@7fuku-design.com <ArrowUpRight className="w-3 h-3 opacity-50" />
             </a>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-1">
