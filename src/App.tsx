@@ -15,9 +15,9 @@ const DEFAULT_TITLE = '7FUKU design｜AIRI FUKUMOTO';
 const DEFAULT_DESCRIPTION =
   'グラフィックデザイナー・福本愛梨（7FUKU design）のポートフォリオサイト。想いや空気感を丁寧にすくい取り、ブランドの輪郭を整えるブランドビジュアル制作やアートディレクション、Instagram運用を行っています。';
 
-const NBD_TITLE = 'NO BIG DEAL — THE WORLD IS WEIRD.｜7FUKU design';
+const NBD_TITLE = 'THE WORLD IS WEIRD. | AIRI FUKUMOTO';
 const NBD_DESCRIPTION =
-  'NO BIG DEAL「THE WORLD IS WEIRD.」特設ページ。世界は、思ったより変だ。音源試聴・歌詞・アートワーク・クレジットを公開。Produced & Art Direction by Airi Fukumoto（7FUKU design）。';
+  'AIRI FUKUMOTOによるNO BIG DEALの音楽作品。MELODIC ROCK VER. と LATIN FUNK ROCK VER. を公開中。';
 
 function normalizePath(pathname: string): string {
   const cleaned = pathname.replace(/\/+$/, '');

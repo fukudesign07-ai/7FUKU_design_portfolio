@@ -1,7 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|audio/).*)",
+      "source": "/no-big-deal",
+      "destination": "/no-big-deal/index.html"
+    },
+    {
+      "source": "/no-big-deal/",
+      "destination": "/no-big-deal/index.html"
+    },
+    {
+      "source": "/((?!assets/|images/|audio/|no-big-deal).*)",
       "destination": "/index.html"
     }
   ]
