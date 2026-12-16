@@ -18,7 +18,7 @@ export const NO_BIG_DEAL_DATA = {
   title: "THE WORLD IS WEIRD.",
   fullTitle: "NO BIG DEAL — THE WORLD IS WEIRD.",
   concept: "世界は、思ったより変だ。",
-  jacketImage: "/assets/aistudio/______-01_af63ae05.png",
+  jacketImage: "/assets/aistudio/______.ai_ol-01_3f9e850f.png",
   tracks: [
     {
       number: "01",
