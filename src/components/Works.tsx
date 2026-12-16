@@ -8,11 +8,18 @@ const imgRefrigerator = "/images/refrigerator_ad.jpg";
 const imgSoratowa = "/images/soratowa_tea.jpg";
 const imgSoundmaster = "/images/soundmaster_ad.jpg";
 
-function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key }) {
+function WorkItem({
+  work,
+  onNavigate,
+}: {
+  work: Work;
+  onNavigate?: (path: string) => void;
+  key?: React.Key;
+}) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "end start"]
+    offset: ["start end", "end start"],
   });
 
   const imageY = useTransform(scrollYProgress, [0, 1], ["-15px", "15px"]);
@@ -22,28 +29,108 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
 
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
-      transition: { duration: 1.0, ease: [0.22, 1, 0.36, 1] }
-    }
+      transition: { duration: 1.0, ease: [0.22, 1, 0.36, 1] },
+    },
   };
 
-  const ProjectText = ({ align = 'left', customColor = '' }: { align?: 'left'|'center', customColor?: string }) => (
-    <div className={`relative z-10 w-full flex flex-col ${align === 'center' ? 'items-center text-center' : 'items-start text-left'} ${customColor || "text-charcoal"}`}>
-      <div className={`text-[9px] md:text-[10px] font-sans uppercase tracking-[0.3em] mb-4 md:mb-6 font-medium opacity-60`}>
-        <span className="opacity-50 mr-2 md:inline hidden">PROJ.</span>{work.id} <span className="mx-2 md:mx-4 opacity-30">/</span> {work.category}
+  const ProjectText = ({
+    align = 'left',
+    customColor = '',
+  }: {
+    align?: 'left' | 'center';
+    customColor?: string;
+  }) => (
+    <div
+      className={`relative z-10 w-full flex flex-col ${
+        align === 'center' ? 'items-center text-center' : 'items-start text-left'
+      } ${customColor || "text-charcoal"}`}
+    >
+      <div className="text-[9px] md:text-[10px] font-sans uppercase tracking-[0.3em] mb-4 md:mb-6 font-medium opacity-60">
+        <span className="opacity-50 mr-2 md:inline hidden">PROJ.</span>
+        {work.id} <span className="mx-2 md:mx-4 opacity-30">/</span> {work.category}
       </div>
-      <h2 className={`font-serif text-[10vw] sm:text-4xl md:text-[50px] ${align === 'center' ? 'lg:text-[70px] xl:text-[90px]' : 'lg:text-[60px] xl:text-[80px]'} font-light tracking-tighter leading-[1] mb-6 md:mb-8 block break-words w-full max-w-full lg:max-w-4xl pt-2`}>
+      <h2
+        className={`font-serif text-[10vw] sm:text-4xl md:text-[50px] ${
+          align === 'center' ? 'lg:text-[70px] xl:text-[90px]' : 'lg:text-[60px] xl:text-[80px]'
+        } font-light tracking-tighter leading-[1] mb-4 md:mb-6 block break-words w-full max-w-full lg:max-w-4xl pt-2`}
+      >
         {work.title}
       </h2>
+      {work.subtitle && (
+        <div className="text-[10px] md:text-[11px] font-sans uppercase tracking-[0.28em] text-charcoal/55 mb-5 md:mb-6">
+          {work.subtitle}
+        </div>
+      )}
       <p className="font-sans text-[12px] md:text-sm lg:text-[15px] leading-[2.2] md:leading-relaxed max-w-sm md:max-w-lg mix-blend-normal opacity-80 whitespace-pre-wrap">
         {work.description}
       </p>
+      {work.detailPath && (
+        <a
+          href={work.detailPath}
+          onClick={(e) => {
+            if (onNavigate && work.detailPath) {
+              e.preventDefault();
+              onNavigate(work.detailPath);
+            }
+          }}
+          className="mt-6 md:mt-8 inline-flex items-center gap-2 text-[11px] md:text-xs font-sans uppercase tracking-[0.25em] text-charcoal border-b border-charcoal/30 pb-1.5 hover:border-charcoal transition-colors min-h-[44px]"
+        >
+          <span>View Project Details</span>
+          <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+        </a>
+      )}
     </div>
   );
 
-  if (work.id === "01") {
+  if (work.layout === "next-stage") {
+    return (
+      <div ref={ref} className="py-16 md:py-32 lg:py-48 w-full flex flex-col items-start relative group px-6 md:px-12 !lg:px-12 max-w-[1600px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 w-full items-center">
+          <motion.div style={{ y: textY }} className="lg:col-span-5 lg:col-start-1 mt-0 z-20 md:mb-8 lg:mb-0">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "100px" }}
+              variants={fadeUpVariant}
+            >
+              <ProjectText />
+            </motion.div>
+          </motion.div>
+          <motion.div style={{ y: imageY }} className="lg:col-span-7 lg:col-start-6 relative w-full group md:w-[85%] md:mx-auto lg:w-full">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "100px" }}
+              variants={fadeUpVariant}
+              className="w-full relative bg-off-white p-6 sm:p-10 md:p-12 lg:p-16"
+            >
+              <a
+                href={work.detailPath || '/next-stage'}
+                onClick={(e) => {
+                  if (onNavigate && work.detailPath) {
+                    e.preventDefault();
+                    onNavigate(work.detailPath);
+                  }
+                }}
+                className="block w-full"
+              >
+                <img
+                  src={work.imageMain}
+                  alt={work.title}
+                  className="block w-full h-auto object-contain select-none [filter:drop-shadow(0_14px_24px_rgba(0,0,0,0.08))] transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:scale-[1.01]"
+                />
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
+
+  if (work.layout === "split-sub") {
     return (
       <div ref={ref} className="py-16 md:py-32 lg:py-48 w-full flex flex-col relative group">
         <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 px-6 lg:px-0">
@@ -100,7 +187,7 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
     );
   }
 
-  if (work.id === "02") {
+  if (work.layout === "centered") {
     return (
       <div ref={ref} className="py-20 md:py-40 lg:py-72 w-full flex flex-col relative group">
         <div className="flex flex-col items-center justify-center w-full max-w-[1400px] mx-auto relative px-6 md:px-12">
@@ -137,7 +224,7 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
     );
   }
 
-  if (work.id === "03") {
+  if (work.layout === "right-featured") {
     return (
       <div ref={ref} className="py-16 md:py-32 lg:py-64 w-full flex flex-col items-start relative group px-6 md:px-12 !lg:px-12 max-w-[1600px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 w-full items-center">
@@ -167,7 +254,7 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
     );
   }
 
-  if (work.id === "04") {
+  if (work.layout === "full-bleed") {
     return (
       <div ref={ref} className="py-20 md:py-48 lg:py-56 w-full flex flex-col relative group px-6 md:px-12 max-w-[1800px] mx-auto">
         <motion.div style={{ y: imageY }} className="relative w-full mx-auto group">
@@ -203,7 +290,7 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
     );
   }
 
-  if (work.id === "05") {
+  if (work.layout === "sticky-stack") {
     return (
       <div ref={ref} className="py-16 md:py-32 lg:py-56 w-full flex flex-col relative group px-6 md:px-12 max-w-[1600px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-24 items-start">
@@ -276,7 +363,13 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
   return null;
 }
 
-export default function Works({ onOpenSpecial }: { onOpenSpecial?: () => void }) {
+export default function Works({
+  onOpenSpecial,
+  onNavigate,
+}: {
+  onOpenSpecial?: () => void;
+  onNavigate?: (path: string) => void;
+}) {
   const { scrollYProgress } = useScroll({
     offset: ["start end", "end start"]
   });
@@ -309,12 +402,12 @@ export default function Works({ onOpenSpecial }: { onOpenSpecial?: () => void })
       </div>
       
       <div className="flex flex-col">
-        {works.map((work, idx) => (
-          <WorkItem key={work.id} work={work} index={idx} />
+        {works.map((work) => (
+          <WorkItem key={work.id} work={work} onNavigate={onNavigate} />
         ))}
       </div>
       
-      {/* 06 Selected Graphic Works */}
+      {/* 07 Selected Graphic Works */}
       <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 mt-20 lg:mt-64 relative z-10">
         <motion.div 
           initial="hidden"
@@ -325,7 +418,7 @@ export default function Works({ onOpenSpecial }: { onOpenSpecial?: () => void })
         >
           <div className="flex flex-col">
             <div className="text-[9px] md:text-[10px] font-sans uppercase tracking-[0.3em] font-medium text-charcoal mb-4 opacity-60">
-              <span className="opacity-50 mr-2 md:inline hidden">PROJ.</span>06 <span className="mx-2 md:mx-4 opacity-30">/</span> Graphic Advertisement / Visual Design
+              <span className="opacity-50 mr-2 md:inline hidden">PROJ.</span>07 <span className="mx-2 md:mx-4 opacity-30">/</span> Graphic Advertisement / Visual Design
             </div>
             <h2 className="font-serif text-[10vw] sm:text-4xl md:text-5xl lg:text-[70px] xl:text-[80px] font-light tracking-tighter leading-[1] text-charcoal max-w-2xl break-words">
               Selected <br className="hidden lg:block"/>Graphic Works

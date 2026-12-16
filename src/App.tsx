@@ -10,6 +10,7 @@ import Works from './components/Works';
 import About from './components/About';
 import Contact from './components/Contact';
 import NoBigDealPage from './components/NoBigDealPage';
+import NextStagePage from './components/NextStagePage';
 
 const DEFAULT_TITLE = '7FUKU design｜AIRI FUKUMOTO';
 const DEFAULT_DESCRIPTION =
@@ -18,6 +19,10 @@ const DEFAULT_DESCRIPTION =
 const NBD_TITLE = 'THE WORLD IS WEIRD. | AIRI FUKUMOTO';
 const NBD_DESCRIPTION =
   'AIRI FUKUMOTOによるNO BIG DEALの音楽作品。MELODIC ROCK VER. と LATIN FUNK ROCK VER. を公開中。';
+
+const NEXT_STAGE_TITLE = 'NEXT STAGE — TOKYO GAME SHOW 2026｜7FUKU design';
+const NEXT_STAGE_DESCRIPTION =
+  '東京ゲームショウ2026の公式Tシャツデザイン「NEXT STAGE」および1点限定アートパネル（1 OF 1 / SOLD）の制作アーカイブ。7FUKU design（福本愛梨）。';
 
 function normalizePath(pathname: string): string {
   const cleaned = pathname.replace(/\/+$/, '');
@@ -40,6 +45,7 @@ export default function App() {
   );
 
   const isNoBigDeal = currentPath === '/no-big-deal';
+  const isNextStage = currentPath === '/next-stage';
 
   useEffect(() => {
     const handlePopState = () => {
@@ -57,6 +63,13 @@ export default function App() {
       updateMetaTag('meta[property="og:description"]', NBD_DESCRIPTION);
       updateMetaTag('meta[name="twitter:title"]', NBD_TITLE);
       updateMetaTag('meta[name="twitter:description"]', NBD_DESCRIPTION);
+    } else if (isNextStage) {
+      document.title = NEXT_STAGE_TITLE;
+      updateMetaTag('meta[name="description"]', NEXT_STAGE_DESCRIPTION);
+      updateMetaTag('meta[property="og:title"]', NEXT_STAGE_TITLE);
+      updateMetaTag('meta[property="og:description"]', NEXT_STAGE_DESCRIPTION);
+      updateMetaTag('meta[name="twitter:title"]', NEXT_STAGE_TITLE);
+      updateMetaTag('meta[name="twitter:description"]', NEXT_STAGE_DESCRIPTION);
     } else {
       document.title = DEFAULT_TITLE;
       updateMetaTag('meta[name="description"]', DEFAULT_DESCRIPTION);
@@ -65,19 +78,31 @@ export default function App() {
       updateMetaTag('meta[name="twitter:title"]', DEFAULT_TITLE);
       updateMetaTag('meta[name="twitter:description"]', DEFAULT_DESCRIPTION);
     }
-  }, [isNoBigDeal]);
+  }, [isNoBigDeal, isNextStage]);
 
-  const navigateTo = (path: string) => {
+  const navigateTo = (path: string, scrollTargetId?: string) => {
     const next = normalizePath(path);
     if (next !== currentPath) {
       window.history.pushState({}, '', next);
       setCurrentPath(next);
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (scrollTargetId) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   if (isNoBigDeal) {
     return <NoBigDealPage onBackToPortfolio={() => navigateTo('/')} />;
+  }
+
+  if (isNextStage) {
+    return <NextStagePage onBackToWorks={() => navigateTo('/', 'works')} />;
   }
 
   return (
@@ -105,7 +130,10 @@ export default function App() {
       </nav>
 
       <Hero />
-      <Works onOpenSpecial={() => navigateTo('/no-big-deal')} />
+      <Works
+        onOpenSpecial={() => navigateTo('/no-big-deal')}
+        onNavigate={(path) => navigateTo(path)}
+      />
       <About />
       <Contact />
     </main>
