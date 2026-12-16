@@ -33,8 +33,62 @@ export const NO_BIG_DEAL_DATA = {
       src: "/audio/latin-funk-rock.mp3",
     },
   ] as NoBigDealTrack[],
-  // 正式な歌詞は後から追加するため未入力の状態
-  lyrics: "",
+  lyrics: `One-way signs point left and right
+Everybody swears they're right
+A twisted truth, a perfect lie
+Who says we have to fall in line?
+
+
+Color outside every line
+Leave the perfect world behind
+正解なんていらない
+はみ出した色も悪くない
+
+
+The world is weird
+And so am I
+Turn it upside down tonight
+We were never born to fit in
+
+
+Let them laugh, let them stare
+Throw your colors in the air
+くだらないほど夢中になれ
+We're not here to play it safe
+
+
+Billboards screaming "Be yourself"
+Selling dreams right off the shelf
+逆さまに世界を眺めたら
+退屈さえも色づいていく
+
+
+No rules, no maps
+No perfect answers
+
+
+常識よりも、好奇心を
+完璧よりも、遊び心を
+誰かが決めた世界の外へ
+
+What if there's no frame at all?
+
+
+The world is weird
+And so are we
+Nothing wrong with being free
+We were never meant to be the same
+
+
+Let the colors break the frame
+Let imagination lead the way
+歪んだままで描き出せ
+We're not here to play it safe
+
+
+The world is weird
+We like it that way
+Why not?`,
   // 作品画像・グッズ画像は追加時にここへ登録（未登録の画像は表示しない）
   artworkAndGoods: [] as NoBigDealGalleryItem[],
   credits: [

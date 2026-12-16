@@ -106,8 +106,6 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
     galleryFilter === 'ALL' ? true : item.category === galleryFilter
   );
 
-  const hasLyrics = NO_BIG_DEAL_DATA.lyrics.trim().length > 0;
-
   return (
     <div className="min-h-screen bg-[#0c0c0c] text-[#f3f1ec] relative overflow-x-hidden selection:bg-[#c22b2f] selection:text-[#f3f1ec]">
       {/* Subtle grit & halftone collage atmosphere */}
@@ -437,20 +435,27 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
 
           {/* Paper Sheet Container */}
           <div className="relative bg-[#f3f1ec] text-[#0c0c0c] p-7 sm:p-12 md:p-16 shadow-[10px_10px_0px_#c22b2f]">
-            {hasLyrics ? (
-              <div className="max-w-2xl font-sans text-[15px] sm:text-base md:text-[17px] leading-[2.25] tracking-[0.04em] whitespace-pre-wrap text-[#0c0c0c]">
-                {NO_BIG_DEAL_DATA.lyrics}
-              </div>
-            ) : (
-              <div className="py-10 sm:py-14 flex flex-col items-start gap-4">
-                <div className="font-mono text-xs uppercase tracking-[0.26em] text-[#c22b2f] font-semibold">
-                  Coming Soon
-                </div>
-                <p className="font-sans text-sm sm:text-base text-[#0c0c0c]/70 leading-relaxed">
-                  正式な歌詞は後日公開予定です。
-                </p>
-              </div>
-            )}
+            <div className="max-w-2xl font-sans text-[14px] sm:text-[15.5px] md:text-[17px] leading-[1.75] sm:leading-[1.85] tracking-[0.03em] text-[#0c0c0c] flex flex-col gap-[3.25em] sm:gap-[3.5em]">
+              {NO_BIG_DEAL_DATA.lyrics.split('\n\n\n').map((section, sectionIdx) => {
+                const subBlocks = section.split('\n\n');
+                if (subBlocks.length === 1) {
+                  return (
+                    <p key={sectionIdx} className="whitespace-pre-line">
+                      {section}
+                    </p>
+                  );
+                }
+                return (
+                  <div key={sectionIdx} className="flex flex-col gap-[1.65em] sm:gap-[1.75em]">
+                    {subBlocks.map((block, blockIdx) => (
+                      <p key={blockIdx} className="whitespace-pre-line">
+                        {block}
+                      </p>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -458,16 +463,22 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
       {/* 4. ARTWORK & GOODS */}
       <section
         id="nbd-artwork"
-        className="relative z-10 bg-[#f3f1ec] text-[#0c0c0c] py-20 sm:py-28 px-4 sm:px-8 punk-halftone-dark"
+        className={`relative z-10 bg-[#f3f1ec] text-[#0c0c0c] px-4 sm:px-8 punk-halftone-dark ${
+          galleryItems.length > 0 ? 'py-20 sm:py-28' : 'py-12 sm:py-16'
+        }`}
       >
         <div className="max-w-[1100px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-10 border-b-2 border-[#0c0c0c]">
+          <div
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-[#0c0c0c] ${
+              galleryItems.length > 0 ? 'pb-6 mb-10' : 'pb-4 mb-6'
+            }`}
+          >
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#c22b2f] font-semibold mb-2">
                 03 / Visual Archive
               </div>
               <h2 className="font-[family-name:var(--font-punk)] text-4xl sm:text-5xl uppercase tracking-[0.04em] leading-none">
-                Artwork &amp; Goods
+                ARTWORK &amp; GOODS
               </h2>
             </div>
 
@@ -520,18 +531,13 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
               ))}
             </div>
           ) : (
-            <div className="border-2 border-[#0c0c0c] bg-[#e9e6df] p-8 sm:p-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex flex-col gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#c22b2f] font-semibold">
-                  Artwork / Goods
-                </span>
-                <p className="font-sans text-sm sm:text-base text-[#0c0c0c]/75">
-                  作品ビジュアルおよびグッズ画像は現在準備中です。追加され次第、こちらに公開されます。
-                </p>
-              </div>
-              <span className="font-[family-name:var(--font-punk)] text-2xl sm:text-3xl tracking-[0.06em] uppercase text-[#0c0c0c]/30 shrink-0">
-                Archive Ready
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5 py-1">
+              <span className="font-[family-name:var(--font-punk)] text-2xl sm:text-3xl tracking-[0.08em] uppercase text-[#c22b2f] leading-none">
+                COMING SOON
               </span>
+              <p className="font-sans text-sm sm:text-[15px] text-[#0c0c0c]/75 tracking-wide">
+                アートワークとグッズを準備中。
+              </p>
             </div>
           )}
         </div>
