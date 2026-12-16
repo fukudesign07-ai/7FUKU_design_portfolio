@@ -3,15 +3,82 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Loader from './components/Loader';
 import Hero from './components/Hero';
 import Works from './components/Works';
 import About from './components/About';
 import Contact from './components/Contact';
+import NoBigDealPage from './components/NoBigDealPage';
+
+const DEFAULT_TITLE = '7FUKU design｜AIRI FUKUMOTO';
+const DEFAULT_DESCRIPTION =
+  'グラフィックデザイナー・福本愛梨（7FUKU design）のポートフォリオサイト。想いや空気感を丁寧にすくい取り、ブランドの輪郭を整えるブランドビジュアル制作やアートディレクション、Instagram運用を行っています。';
+
+const NBD_TITLE = 'NO BIG DEAL — THE WORLD IS WEIRD.｜7FUKU design';
+const NBD_DESCRIPTION =
+  'NO BIG DEAL「THE WORLD IS WEIRD.」特設ページ。世界は、思ったより変だ。音源試聴・歌詞・アートワーク・クレジットを公開。Produced & Art Direction by Airi Fukumoto（7FUKU design）。';
+
+function normalizePath(pathname: string): string {
+  const cleaned = pathname.replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
+
+function updateMetaTag(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) {
+    el.content = content;
+  }
+}
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname)
+  );
+  const [loading, setLoading] = useState<boolean>(
+    () => normalizePath(window.location.pathname) === '/'
+  );
+
+  const isNoBigDeal = currentPath === '/no-big-deal';
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (isNoBigDeal) {
+      document.title = NBD_TITLE;
+      updateMetaTag('meta[name="description"]', NBD_DESCRIPTION);
+      updateMetaTag('meta[property="og:title"]', NBD_TITLE);
+      updateMetaTag('meta[property="og:description"]', NBD_DESCRIPTION);
+      updateMetaTag('meta[name="twitter:title"]', NBD_TITLE);
+      updateMetaTag('meta[name="twitter:description"]', NBD_DESCRIPTION);
+    } else {
+      document.title = DEFAULT_TITLE;
+      updateMetaTag('meta[name="description"]', DEFAULT_DESCRIPTION);
+      updateMetaTag('meta[property="og:title"]', DEFAULT_TITLE);
+      updateMetaTag('meta[property="og:description"]', DEFAULT_DESCRIPTION);
+      updateMetaTag('meta[name="twitter:title"]', DEFAULT_TITLE);
+      updateMetaTag('meta[name="twitter:description"]', DEFAULT_DESCRIPTION);
+    }
+  }, [isNoBigDeal]);
+
+  const navigateTo = (path: string) => {
+    const next = normalizePath(path);
+    if (next !== currentPath) {
+      window.history.pushState({}, '', next);
+      setCurrentPath(next);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  if (isNoBigDeal) {
+    return <NoBigDealPage onBackToPortfolio={() => navigateTo('/')} />;
+  }
 
   return (
     <main className="w-full bg-off-white text-charcoal min-h-screen relative font-sans palt noise-bg">
@@ -38,7 +105,7 @@ export default function App() {
       </nav>
 
       <Hero />
-      <Works />
+      <Works onOpenSpecial={() => navigateTo('/no-big-deal')} />
       <About />
       <Contact />
     </main>

@@ -1,6 +1,8 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import React, { useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { works, Work } from '../data';
+import { NO_BIG_DEAL_DATA } from '../data/noBigDeal';
 
 const imgRefrigerator = "/images/refrigerator_ad.jpg";
 const imgSoratowa = "/images/soratowa_tea.jpg";
@@ -274,7 +276,7 @@ function WorkItem({ work, index }: { work: Work, index: number, key?: React.Key 
   return null;
 }
 
-export default function Works() {
+export default function Works({ onOpenSpecial }: { onOpenSpecial?: () => void }) {
   const { scrollYProgress } = useScroll({
     offset: ["start end", "end start"]
   });
@@ -395,6 +397,62 @@ export default function Works() {
           </div>
           
         </div>
+      </div>
+
+      {/* Special Project Link: NO BIG DEAL */}
+      <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 mt-28 lg:mt-64 relative z-10">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "100px" }}
+          variants={fadeUpVariant}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
+        >
+          <div className="lg:col-span-5 md:w-[75%] md:mx-auto lg:w-full">
+            <a
+              href="/no-big-deal"
+              onClick={(e) => {
+                if (onOpenSpecial) {
+                  e.preventDefault();
+                  onOpenSpecial();
+                }
+              }}
+              className="block w-full relative industrial-shadow overflow-hidden group"
+            >
+              <img
+                src={NO_BIG_DEAL_DATA.jacketImage}
+                alt={NO_BIG_DEAL_DATA.fullTitle}
+                referrerPolicy="no-referrer"
+                className="block w-full h-auto object-cover select-none transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:scale-[1.015]"
+              />
+            </a>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col items-start lg:pl-12">
+            <div className="text-[9px] md:text-[10px] font-sans uppercase tracking-[0.3em] mb-4 md:mb-6 font-medium opacity-60 text-charcoal">
+              Special Feature <span className="mx-2 md:mx-4 opacity-30">/</span> Music &amp; Art Direction
+            </div>
+            <h2 className="font-serif text-[10vw] sm:text-4xl md:text-[50px] lg:text-[64px] font-light tracking-tighter leading-[1.02] mb-5 md:mb-7 text-charcoal">
+              NO BIG DEAL
+            </h2>
+            <p className="font-sans text-[12px] md:text-sm lg:text-[15px] leading-[2.2] md:leading-relaxed max-w-md text-charcoal/80 mb-8 whitespace-pre-wrap">
+              {`THE WORLD IS WEIRD. — 世界は、思ったより変だ。\nジャケットデザイン・ディレクションを手がけた特設ページを公開中。`}
+            </p>
+            <a
+              href="/no-big-deal"
+              onClick={(e) => {
+                if (onOpenSpecial) {
+                  e.preventDefault();
+                  onOpenSpecial();
+                }
+              }}
+              className="inline-flex items-center gap-2 text-[11px] md:text-xs font-sans uppercase tracking-[0.25em] text-charcoal border-b border-charcoal/30 pb-1.5 hover:border-charcoal transition-colors min-h-[44px]"
+            >
+              <span>View Special Page</span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+            </a>
+          </div>
+        </motion.div>
       </div>
       
     </section>

@@ -4,6 +4,8 @@
 @theme {
   --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans: "Noto Sans JP", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-punk: "Anton", Impact, "Arial Black", sans-serif;
+  --font-mono-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   
   --color-charcoal: #1a1a1a;
   --color-warm-gray: #d8d7d3;
@@ -11,6 +13,9 @@
   --color-dark-brown: #2c2825;
   --color-concrete: #1a1a1a;
   --color-concrete-light: #f5f2ed;
+  --color-punk-black: #0c0c0c;
+  --color-punk-paper: #f3f1ec;
+  --color-punk-red: #c22b2f;
 
   --shadow-editorial: 0 40px 80px -20px rgba(0,0,0,0.25), 0 20px 40px -10px rgba(0,0,0,0.15);
   --shadow-industrial: 10px 20px 40px rgba(0,0,0,0.2), -10px -10px 40px rgba(255,255,255,0.02);
@@ -47,6 +52,30 @@
 @layer utilities {
   .noise-bg {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .punk-grit-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='punkNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23punkNoise)' opacity='0.09'/%3E%3C/svg%3E");
+  }
+  .punk-halftone {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 1.25px);
+    background-size: 12px 12px;
+  }
+  .punk-halftone-dark {
+    background-image: radial-gradient(rgba(12, 12, 12, 0.1) 1.25px, transparent 1.25px);
+    background-size: 10px 10px;
+  }
+  .torn-paper-top {
+    clip-path: polygon(
+      0% 14px, 3% 4px, 7% 12px, 11% 2px, 16% 11px, 21% 3px, 26% 13px, 31% 4px,
+      36% 10px, 42% 1px, 47% 12px, 53% 3px, 58% 11px, 64% 2px, 69% 13px, 75% 4px,
+      80% 10px, 86% 2px, 91% 12px, 96% 4px, 100% 11px, 100% 100%, 0% 100%
+    );
+  }
+  .torn-paper-strip {
+    clip-path: polygon(
+      1% 8%, 8% 0%, 15% 6%, 24% 1%, 33% 7%, 43% 0%, 54% 5%, 64% 1%, 74% 6%, 84% 0%, 93% 5%, 100% 2%,
+      99% 92%, 91% 99%, 82% 93%, 72% 100%, 62% 94%, 51% 99%, 41% 93%, 30% 100%, 20% 94%, 10% 99%, 0% 93%
+    );
   }
   .text-vertical {
     writing-mode: vertical-rl;
