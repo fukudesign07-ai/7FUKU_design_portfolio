@@ -113,7 +113,7 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
       <div className="fixed inset-0 punk-halftone pointer-events-none z-0 opacity-45" />
 
       {/* Top Navigation Bar - 3 zones */}
-      <header className="sticky top-0 z-40 bg-[#0c0c0c]/92 backdrop-blur-sm border-b border-white/15">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#0c0c0c]/92 backdrop-blur-sm border-b border-white/15">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
           <a
             href="/"
@@ -167,6 +167,7 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
           </button>
         </div>
       </header>
+      <div className="h-14 sm:h-16" aria-hidden="true" />
 
       {/* 1. HERO */}
       <section className="relative z-10 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-32 px-4 sm:px-8 max-w-[1200px] mx-auto">
@@ -278,7 +279,7 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
       {/* 2. MUSIC PLAYER */}
       <section
         id="nbd-player"
-        className="relative z-10 bg-[#f3f1ec] text-[#0c0c0c] py-16 sm:py-24 px-4 sm:px-8 punk-halftone-dark"
+        className="relative z-10 bg-[#f3f1ec] text-[#0c0c0c] py-16 sm:py-24 px-4 sm:px-8 punk-halftone-dark scroll-mt-14 sm:scroll-mt-16"
       >
         <div className="max-w-[1000px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b-2 border-[#0c0c0c]">
@@ -416,7 +417,7 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
       {/* 3. LYRICS */}
       <section
         id="nbd-lyrics"
-        className="relative z-10 bg-[#0c0c0c] text-[#f3f1ec] py-20 sm:py-28 px-4 sm:px-8 border-t border-white/15"
+        className="relative z-10 bg-[#0c0c0c] text-[#f3f1ec] py-20 sm:py-28 px-4 sm:px-8 border-t border-white/15 scroll-mt-14 sm:scroll-mt-16"
       >
         <div className="max-w-[900px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-white/20">
@@ -463,7 +464,7 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
       {/* 4. ARTWORK & GOODS */}
       <section
         id="nbd-artwork"
-        className={`relative z-10 bg-[#f3f1ec] text-[#0c0c0c] px-4 sm:px-8 punk-halftone-dark ${
+        className={`relative z-10 bg-[#f3f1ec] text-[#0c0c0c] px-4 sm:px-8 punk-halftone-dark scroll-mt-14 sm:scroll-mt-16 ${
           galleryItems.length > 0 ? 'py-20 sm:py-28' : 'py-12 sm:py-16'
         }`}
       >
@@ -546,7 +547,7 @@ export default function NoBigDealPage({ onBackToPortfolio }: NoBigDealPageProps)
       {/* 5. CREDIT & 6. BACK TO PORTFOLIO */}
       <footer
         id="nbd-credit"
-        className="relative z-10 bg-[#0c0c0c] text-[#f3f1ec] pt-20 pb-20 sm:pt-28 sm:pb-24 px-4 sm:px-8 border-t border-white/15"
+        className="relative z-10 bg-[#0c0c0c] text-[#f3f1ec] pt-20 pb-20 sm:pt-28 sm:pb-24 px-4 sm:px-8 border-t border-white/15 scroll-mt-14 sm:scroll-mt-16"
       >
         <div className="max-w-[900px] mx-auto flex flex-col gap-16">
           {/* Credit */}
